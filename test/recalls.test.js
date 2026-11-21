@@ -178,3 +178,48 @@ test('monitoring retries pending details and records only successful dataset pus
     assert.equal(pushed.length, 3);
     assert.ok(pushed.every((item) => item.source.includes('消費者庁リコール情報サイト')));
 });
+
+test('a successful write that reaches the charge limit leaves the rest pending', async (t) => {
+    const values = new Map();
+    const pushed = [];
+    const exits = [];
+    let limited = true;
+    let fetches = 0;
+    const warning = t.mock.method(log, 'warning', () => {});
+    t.mock.method(log, 'info', () => {});
+    t.mock.method(Actor, 'init', async () => {});
+    t.mock.method(Actor, 'getInput', async () => ({
+        onlyNew: true, fetchDetails: false, dateFrom: '2026-11-20', maxItems: 3,
+        keywords: ['茶', 'SACDOTNET'],
+    }));
+    t.mock.method(Actor, 'exit', async (options) => exits.push(options?.exitCode ?? 0));
+    t.mock.method(Actor, 'openKeyValueStore', async () => ({
+        getValue: async (key) => structuredClone(values.get(key)),
+        setValue: async (key, value) => values.set(key, structuredClone(value)),
+    }));
+    t.mock.method(Actor, 'setValue', async (key, value) => values.set(key, value));
+    t.mock.method(Actor, 'pushData', async (record) => {
+        pushed.push(record.recallId);
+        return { eventChargeLimitReached: limited, chargedCount: limited ? 1 : 0 };
+    });
+    t.mock.method(globalThis, 'fetch', async () => {
+        fetches++;
+        return new Response(fixture('new-list'));
+    });
+
+    await import('../src/main.js?charge-limit');
+    assert.equal(fetches, 1);
+    assert.equal(pushed.length, 1);
+    assert.equal(values.get('RUN_SUMMARY').pushed, 1);
+    assert.deepEqual(values.get('seen-default'), pushed);
+    const pending = values.get('pending-default').map((item) => item.recallId);
+    assert.ok(pending.length > 0);
+    assert.match(warning.mock.calls[0].arguments[0], /charge limit reached/i);
+
+    limited = false;
+    await import('../src/main.js?after-charge-limit');
+    assert.deepEqual(exits, [0, 0]);
+    assert.deepEqual(pushed.slice(1, pending.length + 1), pending);
+    assert.equal(values.get('RUN_SUMMARY').pushed, pending.length);
+    assert.deepEqual(values.get('pending-default'), []);
+});

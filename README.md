@@ -33,6 +33,8 @@ The categories are 食料品, 家電製品, 住居品, 文具・娯楽用品, �
 
 For monitoring, set `onlyNew` to `true` and reuse the same `stateKey` in later runs. The first run outputs existing matches. The `japan-product-recalls-state` store keeps up to 20,000 seen IDs and 10,000 pending notices per key. Failed notices left in the pending queue are eligible again in subsequent runs, with up to five consecutive failed runs retained. Schedule runs with the same key so they do not overlap.
 
+When the pay-per-event spending limit is reached, the run stops with a warning. Unsaved notices already found stay pending for the next monitoring run, which also looks for matches in the listings again.
+
 ## Output
 
 One dataset row per recall, identified by `recallId`. Use `url` and `source` to trace each record to the original notice.

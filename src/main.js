@@ -128,6 +128,7 @@ async function run(input) {
     const attempted = new Set();
     let pushed = 0;
     let failedDetails = 0;
+    let chargeLimitReached = false;
 
     try {
         for await (const entries of scanLists(input, fetchText)) {
@@ -156,16 +157,20 @@ async function run(input) {
                     }
                 }
 
-                await Actor.pushData({
+                const result = await Actor.pushData({
                     reason: null, hazard: null, severity: null, targetDetails: null, salesPeriod: null,
                     contactOrganization: null, companyNoticeUrl: null, attachments: [],
                     ...summary, ...details, source: SOURCE,
                 });
+                chargeLimitReached = result?.eventChargeLimitReached === true;
+                if (chargeLimitReached) log.warning('Pay-per-event charge limit reached. Stopping dataset output.');
+                if (chargeLimitReached && result.chargedCount === 0) break;
                 seen.add(entry.recallId);
                 pending.delete(entry.recallId);
                 pushed++;
+                if (chargeLimitReached) break;
             }
-            if (pushed === input.maxItems) break;
+            if (chargeLimitReached || pushed === input.maxItems) break;
         }
     } finally {
         if (store) {
@@ -185,7 +190,7 @@ async function run(input) {
     }
 
     await Actor.setValue('RUN_SUMMARY', { pushed, failedDetails, pending: store ? pending.size : 0 });
-    if (!pushed && failedDetails) throw new Error('Every matching recall detail request failed.');
+    if (!chargeLimitReached && !pushed && failedDetails) throw new Error('Every matching recall detail request failed.');
     log.info('Pushed ' + pushed + ' recalls' + (failedDetails ? ' (' + failedDetails + ' details unavailable)' : '') + '.');
 }
 
