@@ -1,0 +1,13 @@
+{
+    "actorSpecification": 1,
+    "name": "japan-product-recalls",
+    "title": "Japan Product Recalls (Consumer Affairs Agency)",
+    "description": "Japanese product recalls, free repairs and safety notices as structured data from the Consumer Affairs Agency. Filter by category, title keywords and registration date, or monitor for new notices.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}

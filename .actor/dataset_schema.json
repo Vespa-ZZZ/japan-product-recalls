@@ -1,0 +1,33 @@
+{
+    "actorSpecification": 1,
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": ["registeredDate", "category", "title", "company", "product", "recallType", "hazard", "severity", "reason", "targetDetails", "salesPeriod", "contactOrganization", "companyNoticeUrl", "attachments", "url", "recallId", "source"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "registeredDate": { "label": "Registered", "format": "date" },
+                    "category": { "label": "Category" },
+                    "title": { "label": "Notice" },
+                    "company": { "label": "Company" },
+                    "product": { "label": "Product" },
+                    "recallType": { "label": "Action" },
+                    "hazard": { "label": "Hazard" },
+                    "severity": { "label": "Severity" },
+                    "reason": { "label": "Reason" },
+                    "targetDetails": { "label": "Affected products" },
+                    "salesPeriod": { "label": "Sales period" },
+                    "contactOrganization": { "label": "Contact organization" },
+                    "companyNoticeUrl": { "label": "Company notice", "format": "link" },
+                    "attachments": { "label": "Attachments", "format": "array" },
+                    "url": { "label": "CAA notice", "format": "link" },
+                    "recallId": { "label": "Recall ID" },
+                    "source": { "label": "Source" }
+                }
+            }
+        }
+    }
+}

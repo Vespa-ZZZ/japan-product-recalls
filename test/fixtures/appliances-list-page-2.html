@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><body>
+<form id="searchForm" action="/result/index.php" method="post"><input type="text" id="suggest" name="search" value="" maxlength="30" autocomplete="off" placeholder="キーワードを入力してください" onkeypress="if( window.event.keyCode == 13 ){return false;}">
+<input type="hidden" name="screenkbn" id="screenkbnHidden" value="01">
+<input type="hidden" name="category" id="categoryHidden" value="2">
+<input type="hidden" name="viewCountdden" id="viewCountdden" value="15">
+<input type="hidden" name="portarorder" id="portarHidden" value="2">
+<input type="hidden" name="actionorder" id="actionHidden" value="0">
+<input type="hidden" name="pagingHidden" id="pagingHidden" value="">
+<div class="search_result">
+<div class="search_result_top clearfix">
+<div id="result_display">
+<span class="display-select">
+<select id="dataDisplay" name="viewCount" onchange="goDisplayResult();">
+<option value="15" selected="">15件ごとに表示する</option> <option value="30">30件ごとに表示する</option> <option value="45">45件ごとに表示する</option> <option value="60">60件ごとに表示する</option> </select>
+</span>
+</div>
+<div class="result_nav_box crearfix">
+<p>950件中　16-30件を表示中</p>
+<ul class="pagination pc_view">
+<li><a onclick="goPageNum(0); return false;">&lt;&lt; 前</a></li>
+<li><a onclick="goPageNum('0'); return false;">1</a></li>
+<li><span class="pn_active">2</span></li>
+<li><a onclick="goPageNum('2'); return false;">3</a></li>
+<li><a onclick="goPageNum('3'); return false;">4</a></li>
+<li><a onclick="goPageNum('4'); return false;">5</a></li>
+<li><a onclick="goPageNum('5'); return false;">6</a></li>
+<li><a onclick="goPageNum('6'); return false;">7</a></li>
+<li><a onclick="goPageNum('7'); return false;">8</a></li>
+<li><a onclick="goPageNum('8'); return false;">9</a></li>
+<li>…</li> <li><a onclick="goPageNum('62'); return false;">63</a></li>
+<li><a onclick="goPageNum('63'); return false;">64</a></li>
+<li><a onclick="goPageNum(2); return false;">次 &gt;&gt;</a></li>
+</ul>
+</div>
+</div>
+<div class="search_result_main">
+<table>
+<thead>
+<tr>
+<th class="width200">カテゴリー</th>
+<th>画像</th>
+<th>件名</th>
+<th><a onclick="return goResultSort('15', 'PORTALDATE');">掲載日▼</a></th>
+<th><a onclick="return goResultSort('15', 'ACTIONDATE');">対応開始日</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035640&amp;screenkbn=01" target="_blank">山善「YAMAZEN スチーム式加湿器」 - 交換／回収</a></p></td>
+<td><span class="result_list_post_date">2026/08/04</span></td>
+<td><span class="result_list_start_date">2026/08/04</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035609&amp;screenkbn=01" target="_blank">ベンキュージャパン「プロジェクター（充電式）：BenQ GV31 / BenQ GV31-JP」 - 交換／回収</a></p></td>
+<td><span class="result_list_post_date">2026/07/27</span></td>
+<td><span class="result_list_start_date">2026/07/24</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035579&amp;screenkbn=01" target="_blank">タイガー魔法瓶「電気ケトル」 - 回収</a></p></td>
+<td><span class="result_list_post_date">2026/07/21</span></td>
+<td><span class="result_list_start_date">2026/07/21</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035550&amp;screenkbn=01" target="_blank">ケルヒャージャパン「カーペットリンスクリーナー（ケルヒャー）」 - 回収</a></p></td>
+<td><span class="result_list_post_date">2026/07/14</span></td>
+<td><span class="result_list_start_date">2026/07/13</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035523&amp;screenkbn=01" target="_blank">パン・パシフィック・インターナショナル・トレーディング「サーキュレーター」 - 交換／返金</a></p></td>
+<td><span class="result_list_post_date">2026/07/09</span></td>
+<td><span class="result_list_start_date">2026/06/25</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035487&amp;screenkbn=01" target="_blank">ツヴィリングJ.A.ヘンケルスジャパン「ZWILLING ENFINIGY 電気ケトル、電気ケトルプロ」 - 回収</a></p></td>
+<td><span class="result_list_post_date">2026/07/01</span></td>
+<td><span class="result_list_start_date">2026/05/18</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035489&amp;screenkbn=01" target="_blank">畑屋製作所「充電式LEDハンドランプ」 - 交換／回収</a></p></td>
+<td><span class="result_list_post_date">2026/07/01</span></td>
+<td><span class="result_list_start_date">2026/07/01</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035385&amp;screenkbn=01" target="_blank">Alphaespace「電気オーブン：Oster Extra-Large French Door Air Fryer Countertop Oven」 - 修理</a></p></td>
+<td><span class="result_list_post_date">2026/06/08</span></td>
+<td><span class="result_list_start_date">2025/09/27</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035216&amp;screenkbn=01" target="_blank">ベルキン「ワイヤレス充電器（スマートフォン用）」 - 返金／回収</a></p></td>
+<td><span class="result_list_post_date">2026/04/28</span></td>
+<td><span class="result_list_start_date">2025/11/13</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035186&amp;screenkbn=01" target="_blank">本田技研工業、デンヨー、小松製作所、スーパー工業「着脱式可搬バッテリー」 - 交換／回収</a></p></td>
+<td><span class="result_list_post_date">2026/04/21</span></td>
+<td><span class="result_list_start_date">2026/04/21</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035175&amp;screenkbn=01" target="_blank">HARVIA JAPAN「サウナバス用電熱器」 - 部品交換</a></p></td>
+<td><span class="result_list_post_date">2026/04/20</span></td>
+<td><span class="result_list_start_date">2026/04/20</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035106&amp;screenkbn=01" target="_blank">朝日電器「LEDフィラメント電球シリーズ 36SKU S型ミニ、シャンデリア、ミニボール」 - 交換／回収</a></p></td>
+<td><span class="result_list_post_date">2026/04/03</span></td>
+<td><span class="result_list_start_date">2025/09/11</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035110&amp;screenkbn=01" target="_blank">Willbe「ポータブル電源：ML720i」 - 修理</a></p></td>
+<td><span class="result_list_post_date">2026/04/02</span></td>
+<td><span class="result_list_start_date">2026/04/01</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035068&amp;screenkbn=01" target="_blank">unybex「リチウム電池内蔵充電器：EZO Stadias スタンド付きワイヤレスモバイルバッテリー」 - 返金／回収</a></p></td>
+<td><span class="result_list_post_date">2026/03/23</span></td>
+<td><span class="result_list_start_date">2026/03/23</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000034977&amp;screenkbn=01" target="_blank">万方商事「電気冷温風機（加湿機能付）」 - 返金／回収</a></p></td>
+<td><span class="result_list_post_date">2026/02/25</span></td>
+<td><span class="result_list_start_date">2026/02/04</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></form>
+</body></html>

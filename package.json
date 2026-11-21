@@ -1,0 +1,20 @@
+{
+  "name": "japan-product-recalls",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Japanese product recall and free repair notices from the Consumer Affairs Agency.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test test/recalls.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "dependencies": {
+    "apify": "^3.2.6",
+    "cheerio": "^1.1.2"
+  }
+}

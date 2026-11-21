@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><body>
+<form id="searchForm" action="/result/index.php" method="post"><input type="text" id="suggest" name="search" value="" maxlength="30" autocomplete="off" placeholder="キーワードを入力してください" onkeypress="if( window.event.keyCode == 13 ){return false;}">
+<input type="hidden" name="screenkbn" id="screenkbnHidden" value="01">
+<input type="hidden" name="category" id="categoryHidden" value="2">
+<input type="hidden" name="viewCountdden" id="viewCountdden" value="15">
+<input type="hidden" name="portarorder" id="portarHidden" value="2">
+<input type="hidden" name="actionorder" id="actionHidden" value="0">
+<input type="hidden" name="pagingHidden" id="pagingHidden" value="">
+<div class="search_result">
+<div class="search_result_top clearfix">
+<div id="result_display">
+<span class="display-select">
+<select id="dataDisplay" name="viewCount" onchange="goDisplayResult();">
+<option value="15" selected="">15件ごとに表示する</option> <option value="30">30件ごとに表示する</option> <option value="45">45件ごとに表示する</option> <option value="60">60件ごとに表示する</option> </select>
+</span>
+</div>
+<div class="result_nav_box crearfix">
+<p>950件中　1-15件を表示中</p>
+<ul class="pagination pc_view">
+<li>&lt;&lt; 前</li>
+<li><span class="pn_active">1</span></li>
+<li><a onclick="goPageNum('1'); return false;">2</a></li>
+<li><a onclick="goPageNum('2'); return false;">3</a></li>
+<li><a onclick="goPageNum('3'); return false;">4</a></li>
+<li><a onclick="goPageNum('4'); return false;">5</a></li>
+<li><a onclick="goPageNum('5'); return false;">6</a></li>
+<li><a onclick="goPageNum('6'); return false;">7</a></li>
+<li><a onclick="goPageNum('7'); return false;">8</a></li>
+<li><a onclick="goPageNum('8'); return false;">9</a></li>
+<li>…</li> <li><a onclick="goPageNum('62'); return false;">63</a></li>
+<li><a onclick="goPageNum('63'); return false;">64</a></li>
+<li><a onclick="goPageNum(1); return false;">次 &gt;&gt;</a></li>
+</ul>
+</div>
+</div>
+<div class="search_result_main">
+<table>
+<thead>
+<tr>
+<th class="width200">カテゴリー</th>
+<th>画像</th>
+<th>件名</th>
+<th><a onclick="return goResultSort('15', 'PORTALDATE');">掲載日▼</a></th>
+<th><a onclick="return goResultSort('15', 'ACTIONDATE');">対応開始日</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000036172&amp;screenkbn=01" target="_blank">SACDOTNET「リチウム電池内蔵充電器：AlphaLing W-07」 - 交換／回収</a></p></td>
+<td><span class="result_list_post_date">2026/11/20</span></td>
+<td><span class="result_list_start_date">2026/11/20</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000036157&amp;screenkbn=01" target="_blank">ボーズ「バッテリー（リチウムイオン、スピーカー用）：S1 Pro System Battery Pack、ほか1商品」 - 交換</a></p></td>
+<td><span class="result_list_post_date">2026/11/19</span></td>
+<td><span class="result_list_start_date">2026/11/19</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000036150&amp;screenkbn=01" target="_blank">エレマテック「Smartワイヤレスイヤホン」 - 返金／回収</a></p></td>
+<td><span class="result_list_post_date">2026/11/18</span></td>
+<td><span class="result_list_start_date">2026/11/12</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000036096&amp;screenkbn=01" target="_blank">丸隆「電気ストーブ：レトロティックカーボンヒーター」 - 点検交換</a></p></td>
+<td><span class="result_list_post_date">2026/11/09</span></td>
+<td><span class="result_list_start_date">2025/02/25</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035998&amp;screenkbn=01" target="_blank">ノジマ「磁石壁収納ヘアドライヤー（EC-MHD24）」 - 返金／回収</a></p></td>
+<td><span class="result_list_post_date">2026/10/20</span></td>
+<td><span class="result_list_start_date">2026/10/19</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035983&amp;screenkbn=01" target="_blank">WayMeet Limited（海外事業者）「ESR（億色）モバイルバッテリー」 - 返金</a></p></td>
+<td><span class="result_list_post_date">2026/10/19</span></td>
+<td><span class="result_list_start_date">2026/10/08</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035977&amp;screenkbn=01" target="_blank">パナソニック「ドラム式電気洗濯乾燥機（ブランド名：Panasonic）」 - 部品交換</a></p></td>
+<td><span class="result_list_post_date">2026/10/16</span></td>
+<td><span class="result_list_start_date">2026/10/15</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035926&amp;screenkbn=01" target="_blank">ムラテックKDS「リチウムイオン充電池 LTB-4、LTB-5」 - 交換／回収</a></p></td>
+<td><span class="result_list_post_date">2026/10/06</span></td>
+<td><span class="result_list_start_date">2026/09/11</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035913&amp;screenkbn=01" target="_blank">平南商事「HAIARA モバイルバッテリー」 - 返金／回収</a></p></td>
+<td><span class="result_list_post_date">2026/10/05</span></td>
+<td><span class="result_list_start_date">2026/09/24</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035877&amp;screenkbn=01" target="_blank">イオンリテール「トップバリュホームコーディ3D送風サーキュレーター」 - 返金／回収</a></p></td>
+<td><span class="result_list_post_date">2026/09/28</span></td>
+<td><span class="result_list_start_date">2026/09/22</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035866&amp;screenkbn=01" target="_blank">ニチコン「家庭用蓄電システム（トライブリッド蓄電システム）」 - 交換</a></p></td>
+<td><span class="result_list_post_date">2026/09/24</span></td>
+<td><span class="result_list_start_date">2026/09/24</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035867&amp;screenkbn=01" target="_blank">ニチコン「家庭用蓄電システム（トライブリッド蓄電システム）」 - 点検交換</a></p></td>
+<td><span class="result_list_post_date">2026/09/24</span></td>
+<td><span class="result_list_start_date">2026/09/24</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035831&amp;screenkbn=01" target="_blank">AoharuNEXT「カメラデバイス（ヘッドマウントディスプレイ用）：FocusRay 有線モデル」 - 修理</a></p></td>
+<td><span class="result_list_post_date">2026/09/15</span></td>
+<td><span class="result_list_start_date">2026/09/14</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035784&amp;screenkbn=01" target="_blank">加賀ソルネット「j5create JUP2445 45W 2ポート USB-C PD 充電器」 - 交換／返金</a></p></td>
+<td><span class="result_list_post_date">2026/09/03</span></td>
+<td><span class="result_list_start_date">2026/04/02</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000035643&amp;screenkbn=01" target="_blank">ネクセルインターナショナル「MagSafe Charger Pro ワイヤレス充電器（MagSafe対応急速充電器）」 - 交換／回収</a></p></td>
+<td><span class="result_list_post_date">2026/08/05</span></td>
+<td><span class="result_list_start_date">2026/07/21</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></form>
+</body></html>

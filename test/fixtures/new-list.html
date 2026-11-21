@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><body>
+<form id="searchForm" action="/result/index.php" method="post"><input type="text" id="suggest" name="search" value="" maxlength="30" autocomplete="off" placeholder="キーワードを入力してください" onkeypress="if( window.event.keyCode == 13 ){return false;}">
+<input type="hidden" name="screenkbn" id="screenkbnHidden" value="03">
+<input type="hidden" name="category" id="categoryHidden" value="">
+<input type="hidden" name="viewCountdden" id="viewCountdden" value="15">
+<input type="hidden" name="portarorder" id="portarHidden" value="2">
+<input type="hidden" name="actionorder" id="actionHidden" value="0">
+<input type="hidden" name="pagingHidden" id="pagingHidden" value="">
+<div class="search_result">
+<div class="search_result_top clearfix">
+<div id="result_display">
+<span class="display-select">
+<select id="dataDisplay" name="viewCount" onchange="goDisplayResult();">
+<option value="15" selected="">15件ごとに表示する</option> <option value="30">30件ごとに表示する</option> <option value="45">45件ごとに表示する</option> <option value="60">60件ごとに表示する</option> </select>
+</span>
+</div>
+<div class="result_nav_box crearfix">
+<p>128件中　1-15件を表示中</p>
+<ul class="pagination pc_view">
+<li>&lt;&lt; 前</li>
+<li><span class="pn_active">1</span></li>
+<li><a onclick="goPageNum('1'); return false;">2</a></li>
+<li><a onclick="goPageNum('2'); return false;">3</a></li>
+<li><a onclick="goPageNum('3'); return false;">4</a></li>
+<li><a onclick="goPageNum('4'); return false;">5</a></li>
+<li><a onclick="goPageNum('5'); return false;">6</a></li>
+<li><a onclick="goPageNum('6'); return false;">7</a></li>
+<li><a onclick="goPageNum('7'); return false;">8</a></li>
+<li><a onclick="goPageNum('8'); return false;">9</a></li>
+<li><a onclick="goPageNum(1); return false;">次 &gt;&gt;</a></li>
+</ul>
+</div>
+</div>
+<div class="search_result_main">
+<table>
+<thead>
+<tr>
+<th class="width200">カテゴリー</th>
+<th>画像</th>
+<th>件名</th>
+<th><a onclick="return goResultSort('15', 'PORTALDATE');">掲載日▼</a></th>
+<th><a onclick="return goResultSort('15', 'ACTIONDATE');">対応開始日</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="result_list_category category_1">食料品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000036165&amp;screenkbn=03" target="_blank">たかた「豆腐をとろとろにする鍋」 - 交換／回収</a></p></td>
+<td><span class="result_list_post_date">2026/11/20</span></td>
+<td><span class="result_list_start_date">2026/11/17</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_1">食料品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000036166&amp;screenkbn=03" target="_blank">村田園芸「番茶、番茶ティーバッグ」（高知県で販売） - 交換／回収</a></p></td>
+<td><span class="result_list_post_date">2026/11/20</span></td>
+<td><span class="result_list_start_date">2026/11/17</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_1">食料品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000036167&amp;screenkbn=03" target="_blank">千葉県立茂原樟陽高等学校「イチゴジャム、ブルーベリージャム」（イオンモール幕張新都心1階グランコート、同校で販売） - 返金／回収</a></p></td>
+<td><span class="result_list_post_date">2026/11/20</span></td>
+<td><span class="result_list_start_date">2026/11/17</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_1">食料品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000036168&amp;screenkbn=03" target="_blank">森木翠香園「土佐茶玄米茶スーパー180g」（高知県で販売） - 交換／回収</a></p></td>
+<td><span class="result_list_post_date">2026/11/20</span></td>
+<td><span class="result_list_start_date">2026/11/16</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_8">車両・乗り物</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000036169&amp;screenkbn=03" target="_blank">バイク（ドゥカティ　ストリートファイターV2、ほか2車種） - 修理</a></p></td>
+<td><span class="result_list_post_date">2026/11/20</span></td>
+<td><span class="result_list_start_date">2026/11/20</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_8">車両・乗り物</span></td>
+<td class="width60"><img src="/img/icon/img_category8.png" alt="車両・乗り物"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000036170&amp;screenkbn=03" target="_blank">乗用車（ロールスロイス　カリナン） - 修理</a></p></td>
+<td><span class="result_list_post_date">2026/11/20</span></td>
+<td><span class="result_list_start_date">2026/10/01</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_8">車両・乗り物</span></td>
+<td class="width60"><img src="/img/icon/img_category8.png" alt="車両・乗り物"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000036171&amp;screenkbn=03" target="_blank">乗用車（キャデラック　エスカレード） - 修理</a></p></td>
+<td><span class="result_list_post_date">2026/11/20</span></td>
+<td><span class="result_list_start_date">2025/11/20</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000036172&amp;screenkbn=03" target="_blank">SACDOTNET「リチウム電池内蔵充電器：AlphaLing W-07」 - 交換／回収</a></p></td>
+<td><span class="result_list_post_date">2026/11/20</span></td>
+<td><span class="result_list_start_date">2026/11/20</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_1">食料品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000036154&amp;screenkbn=03" target="_blank">味季屋「黒豆塩大福、ほか4商品」（あべのハルカス近鉄本店 ウイング館地下2階イベントスペースで販売） - 返金／回収</a></p></td>
+<td><span class="result_list_post_date">2026/11/19</span></td>
+<td><span class="result_list_start_date">2026/11/17</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_1">食料品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000036155&amp;screenkbn=03" target="_blank">のぞみ会「げんこつ（白、きな粉）」（ソレーネ周南、道の駅蛍街道西ノ市、道の駅きくがわ、豊田農業公園みのりの丘で販売） - 回収</a></p></td>
+<td><span class="result_list_post_date">2026/11/19</span></td>
+<td><span class="result_list_start_date">2026/11/11</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_1">食料品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000036156&amp;screenkbn=03" target="_blank">相馬パン「生マシュマロ」 - 返金／回収</a></p></td>
+<td><span class="result_list_post_date">2026/11/19</span></td>
+<td><span class="result_list_start_date">2026/11/12</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_2">家電製品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000036157&amp;screenkbn=03" target="_blank">ボーズ「バッテリー（リチウムイオン、スピーカー用）：S1 Pro System Battery Pack、ほか1商品」 - 交換</a></p></td>
+<td><span class="result_list_post_date">2026/11/19</span></td>
+<td><span class="result_list_start_date">2026/11/19</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_1">食料品</span></td>
+<td class="width60"><img src="/img/icon/img_category1.png" alt="食料品"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000036158&amp;screenkbn=03" target="_blank">アルカン「生鮮ヤマドリダケ」 - 回収命令</a></p></td>
+<td><span class="result_list_post_date">2026/11/19</span></td>
+<td><span class="result_list_start_date">2026/11/17</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_1">食料品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000036159&amp;screenkbn=03" target="_blank">ユニー（ピアゴパワー長久手南店）「冷凍ポテト、冷凍パスタ」 - 返金／回収</a></p></td>
+<td><span class="result_list_post_date">2026/11/19</span></td>
+<td><span class="result_list_start_date">2026/11/14</span></td>
+</tr>
+<tr>
+<td><span class="result_list_category category_1">食料品</span></td>
+<td class="width60"></td>
+<td class="new_window"><p><a href="/result/detail.php?rcl=00000036160&amp;screenkbn=03" target="_blank">MKKグループみらい観光開発（自動販売機）「クレープ：Wクリーム、ほか4商品」 - 返金／回収</a></p></td>
+<td><span class="result_list_post_date">2026/11/19</span></td>
+<td><span class="result_list_start_date">2026/11/18</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></form>
+</body></html>
