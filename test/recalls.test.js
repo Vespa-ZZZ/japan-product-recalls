@@ -223,3 +223,34 @@ test('a successful write that reaches the charge limit leaves the rest pending',
     assert.equal(values.get('RUN_SUMMARY').pushed, pending.length);
     assert.deepEqual(values.get('pending-default'), []);
 });
+
+test('prechecks the dataset item budget and allows non-PPE output', async (t) => {
+    for (const [isPayPerEvent, budget] of [[true, 1], [true, 0], [false, 0]]) {
+        const configureActor = (actor, records) => {
+            actor.getChargingManager = () => ({
+                getPricingInfo: () => ({ isPayPerEvent }),
+                calculateMaxEventChargeCountWithinLimit(event) {
+                    assert.equal(event, 'apify-default-dataset-item');
+                    return budget - records.length;
+                },
+            });
+        };
+        const rows = [];
+        let summary;
+        const actor = {};
+        configureActor(actor, rows);
+        t.mock.method(Actor, 'getChargingManager', actor.getChargingManager);
+        t.mock.method(Actor, 'init', async () => {});
+        t.mock.method(Actor, 'getInput', async () => ({ categories: ['家電製品'], fetchDetails: false, maxItems: 3 }));
+        t.mock.method(Actor, 'pushData', async (row) => rows.push(row));
+        t.mock.method(Actor, 'setValue', async (_, value) => { summary = value; });
+        t.mock.method(Actor, 'exit', async (options) => assert.equal(options?.exitCode, undefined));
+        t.mock.method(log, 'info', () => {});
+        t.mock.method(log, 'warning', () => {});
+        t.mock.method(globalThis, 'fetch', async () => new Response(fixture('appliances-list')));
+        await import(`../src/main.js?budget=${isPayPerEvent}-${budget}`);
+        assert.equal(rows.length, isPayPerEvent ? budget : 3);
+        assert.equal(summary.pushed, rows.length);
+        assert.equal(summary.stopReason, isPayPerEvent ? 'spendingLimit' : undefined);
+    }
+});

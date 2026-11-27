@@ -1,5 +1,6 @@
 import { Actor, log } from 'apify';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { pushDataWithinLimit } from './charging.js';
 import { CATEGORIES, LayoutError, SOURCE, dateIso, listRequest, parseDetails, parseList, sanitize } from './recalls.js';
 
 const USER_AGENT = 'japan-product-recalls-actor/1.0';
@@ -157,7 +158,7 @@ async function run(input) {
                     }
                 }
 
-                const result = await Actor.pushData({
+                const result = await pushDataWithinLimit(Actor, {
                     reason: null, hazard: null, severity: null, targetDetails: null, salesPeriod: null,
                     contactOrganization: null, companyNoticeUrl: null, attachments: [],
                     ...summary, ...details, source: SOURCE,
@@ -189,7 +190,10 @@ async function run(input) {
         }
     }
 
-    await Actor.setValue('RUN_SUMMARY', { pushed, failedDetails, pending: store ? pending.size : 0 });
+    await Actor.setValue('RUN_SUMMARY', {
+        pushed, failedDetails, pending: store ? pending.size : 0,
+        ...(chargeLimitReached && { stopReason: 'spendingLimit' }),
+    });
     if (!chargeLimitReached && !pushed && failedDetails) throw new Error('Every matching recall detail request failed.');
     log.info('Pushed ' + pushed + ' recalls' + (failedDetails ? ' (' + failedDetails + ' details unavailable)' : '') + '.');
 }
